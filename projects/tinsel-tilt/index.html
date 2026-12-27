@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06223e">
+<title>🟢 Tinsel Tilt</title>
+<link rel="stylesheet" href="winter.css">
+<script defer src="tilt.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="game.js"></script>
+</head><body>
+<main aria-label="Tinsel Tilt" data-mode="ready">
+  <h1 class="sr">🟢 Tinsel Tilt</h1>
+  <canvas id="winter" role="img" aria-label="A floating Christmas puzzle board"></canvas>
+  <div class="tools">
+    <button id="undo" aria-label="Undo roll" title="Undo (Z)" disabled>
+      <svg viewBox="0 0 24 24"><path d="m8 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12h-1"/></svg>
+    </button>
+    <button id="restart" aria-label="Restart table" title="Restart (R)">
+      <svg viewBox="0 0 24 24"><path d="m11 2 4 3-4 4M14 5a8 8 0 1 0 6 7"/></svg>
+    </button>
+    <button id="audio" aria-label="Sound effects" aria-pressed="true" title="Sound effects">
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M16 9q2 3 0 6M19 6q5 6 0 12"/>
+       <path class="off" d="m16 9 6 6m0-6-6 6"/></svg>
+    </button>
+    <button id="guide" aria-label="How to play" title="How to play">?</button>
+  </div>
+  <section class="game" aria-live="polite">
+    <h2 id="stage"></h2>
+    <p id="score"><span id="size"></span><b> · </b><span id="moves"></span></p>
+    <p id="cue"></p>
+    <div class="tilt" aria-label="Tilt direction">
+      <button data-dir="left" aria-label="Tilt upper left, A"><svg viewBox="0 0 22 22"><path d="M4 4h14M4 4v14M4 4l15 15"/></svg><kbd>A</kbd></button>
+      <button data-dir="up" aria-label="Tilt upper right, W"><svg viewBox="0 0 22 22"><path d="M4 4h14M18 4v14M18 4 3 19"/></svg><kbd>W</kbd></button>
+      <button data-dir="down" aria-label="Tilt lower left, S"><svg viewBox="0 0 22 22"><path d="M4 18h14M4 18V4M4 18 19 3"/></svg><kbd>S</kbd></button>
+      <button data-dir="right" aria-label="Tilt lower right, D"><svg viewBox="0 0 22 22"><path d="M4 18h14M18 18V4M18 18 3 3"/></svg><kbd>D</kbd></button>
+    </div>
+    <button id="hint">Show hint</button>
+    <button id="advance" hidden>Next table</button>
+  </section>
+  <dialog aria-labelledby="rules">
+    <h2 id="rules">Roll a snowman</h2>
+    <p>Tilt with the arrow buttons, WASD or the arrow keys. You can also tap a side of the table or swipe diagonally.</p>
+    <p>The ball rolls to the rim or a tree or gift. Snow piles add one layer each. Orange steam tiles melt one layer every time you cross.</p>
+    <p>Cross the gold star at exactly the marked size. Finish all six tables to light the village.</p>
+    <p>Press Z to undo and R to restart. You can always ask for a hint.</p>
+    <button id="return">Back to the snow</button>
+  </dialog>
+</main></body></html>
